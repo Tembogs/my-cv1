@@ -24,3 +24,24 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+.typing {
+  border-right: 3px solid #2563eb;
+  white-space: nowrap;
+  overflow: hidden;
+  display: flex;
+  animation: typing 3s steps(20) infinite alternate,
+             blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 250px; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+
