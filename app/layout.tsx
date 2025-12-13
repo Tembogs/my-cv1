@@ -28,17 +28,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-black text-black dark:text-white `}
-        >
-          
-            <Navbar />
-            {children}
-            <Footer/>
-        </body>
-      </ThemeProvider>
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable}
+        antialiased
+        transition-colors duration-300`}
+      >
+        {/* ✅ ThemeProvider MUST be inside body */}
+        <ThemeProvider attribute="class"
+                      defaultTheme="system"
+                      enableSystem
+                      disableTransitionOnChange>
+          <Navbar />
+          {children}
+          <Footer />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

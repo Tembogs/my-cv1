@@ -6,11 +6,11 @@ export default function About() {
   return (
     <section
       id="about"
-      className="px-6 md:px-16 lg:px-28 py-20 bg-gray-50"
+      className="px-6 md:px-16 lg:px-28 py-20 bg-white/60 dark:bg-black"
     >
       {/* Section Title */}
       <motion.h2
-        className="text-4xl font-bold text-center mb-12 text-black "
+        className="text-4xl font-bold text-center mb-12 text-black dark:text-white"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -25,18 +25,18 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="space-y-4 text-gray-700 leading-relaxed"
         >
-          <p className="text-lg">
+          <p className="text-lg dark:text-gray-300">
             I am a passionate <span className="font-semibold text-blue-600">Full-stack Developer</span> 
              {" "}specializing in building modern, responsive, and scalable web applications with 
             <span className="font-semibold"> Next.js, React, TypeScript, and TailwindCSS, Express, MongoDb, RESTful APIs, Node.Js and Javascript</span>.
           </p>
 
-          <p className="text-lg">
+          <p className="text-lg dark:text-gray-300">
             My focus is on creating clean seamless, optimizing performance, and ensuring accessibility.
             I enjoy solving real-world problems and turning ideas into high-quality digital products.
           </p>
 
-          <p className="text-lg">
+          <p className="text-lg dark:text-gray-300">
             When I’m not coding, I learn new technologies, explore open-source projects, and improve
             my skills to stay ahead in the fast-moving web ecosystem.
           </p>

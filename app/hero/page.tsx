@@ -3,12 +3,17 @@
 import Image from "next/image";
 import Pic from "@/public/me.jpg";
 import { motion } from "framer-motion";
+import TypingText from "../typing/page";
+import clsx from "clsx";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-[90vh] flex flex-col-reverse md:flex-row items-center justify-center gap-10 px-6 md:px-16 lg:px-28 py-20 transition-colors duration-500"
+      className={clsx("min-h-[90vh] flex flex-col-reverse md:flex-row items-center justify-center gap-10 px-6 md:px-16 lg:px-28 py-20 transition-colors duration-500",
+        "bg-white/60 ", 
+        "dark:bg-black"
+      )}
     >
       {/* Left Text Area */}
       <motion.div
@@ -33,9 +38,11 @@ export default function Hero() {
           transition={{ delay: 0.4 }}
         >
           A{" "}
-          <span className="text-blue-600 dark:text-blue-400 font-semibold mx-2 typing">
+          {/* <span className="text-blue-600 dark:text-blue-400 font-semibold mx-2 typing">
             Full-Stack Developer
-          </span>
+          </span> */}
+
+          <TypingText/>
         </motion.p>
 
         {/* Description */}
@@ -49,18 +56,19 @@ export default function Hero() {
         <div className="mt-6 flex flex-col md:flex-row gap-4 md:gap-6 justify-center md:justify-start">
           <a
             href="#contact"
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg shadow-lg hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 transition-colors duration-300"
+            className="px-6 py-3 bg-gradient-to-r from-blue-800 via-blue-600 to-blue-300 text-white rounded-lg shadow-lg hover:bg-gradient-to-r hover:from-blue-300 hover:via-blue-500 hover:to-blue-800  dark:bg-blue-500 dark:hover:bg-blue-400 transition-colors duration-300"
           >
             Hire Me
           </a>
 
           <a
             href="#projects"
-            className="px-6 py-3 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-900 transition-colors duration-300"
+            className="px-6 py-3 border border-blue-600 text-blue-600 rounded-lg  dark:border-blue-400 hover:bg-blue-500 hover:text-white dark:text-blue-400 dark:hover:bg-blue-900 transition-colors duration-300"
           >
             View Projects
           </a>
         </div>
+        
       </motion.div>
 
       {/* Right Image Area */}

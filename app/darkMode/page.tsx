@@ -1,17 +1,21 @@
-"use client";
+"use client"
 
-import { useTheme } from "next-themes";
-import { Sun, Moon } from "lucide-react";
-import { useEffect, useState } from "react";
-
+import * as React from "react"
+import { useTheme } from "next-themes"
+import { Moon, Sun } from "lucide-react"
 
 export default function Dark() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { setTheme, theme } = useTheme()
+  const [mounted, setMounted] = React.useState(false)
 
-  // Prevent hydration mismatch
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
+  // useEffect only runs on the client, so now we can safely show the UI
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return null
+  }
 
   return (
     <button
@@ -24,5 +28,5 @@ export default function Dark() {
         <Moon size={20} className="text-gray-700" />
       )}
     </button>
-  );
+  )
 }
